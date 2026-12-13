@@ -5,6 +5,9 @@ description: 按教材顺序整理随机试验的建模与事件运算，并给�
 ## 阅读入口
 
 - [随机事件](/knowledge/maths/probability/random-events/)
+- [样本空间](/knowledge/maths/probability/sample-space/)
+- [随机现象](/knowledge/maths/probability/random-phenomenon/)
+- [串并联系统的可靠性](/knowledge/maths/probability/system-reliability/)
 
 ## 样本空间与事件
 
@@ -30,17 +33,26 @@ description: 按教材顺序整理随机试验的建模与事件运算，并给�
 
 建模时先根据记录的结果选择样本空间，再判断各样本点是否等可能。这一步决定后面能否直接用计数方法，也决定“恰有一个发生”这类说法能否准确翻译成事件运算。
 
+同一试验换一种记录方式，样本空间就不同：连抛两次硬币，记录正反面序列时$\Omega=\{HH,HT,TH,TT\}$，只记录正面次数时$\Omega=\{0,1,2\}$。后者把$HT$与$TH$合并成一个样本点，计数时不能当作等可能。
+
+把系统结构翻译成事件运算时，串联对应交事件、并联对应并事件。供水系统由甲、乙两个水源与三段管道组成时，“城市能正常供水”写作$(A_1\cup A_2)\cap A_3$，“城市断水”写作$(\bar A_1\cap\bar A_2)\cup\bar A_3$；本节只做事件层面的翻译，概率计算留到1.2及之后。
+
 ## 课程约定
 
 - 事件用大写字母$A,B$表示，样本空间记$\Omega$，样本点记$\omega$。
 - 积事件简写为$AB$，与$A\cap B$同义。
 - 对立事件记$\bar A$，与$\Omega-A$同义。
+- 和事件可简记为$A+B$，与$A\cup B$同义；练习答案也用$A-B$表示差事件。
+- 教材用$A\subset B$表示“$A$是$B$的子事件”，允许$A=B$；知识点写作$A\subseteq B$。
+- 教材把对立事件也称为逆事件，$A$与$\bar A$互逆；把德摩根律称为对偶律，并写成可列个事件的形式$\overline{\bigcup_k A_k}=\bigcap_k\bar A_k$、$\overline{\bigcap_k A_k}=\bigcup_k\bar A_k$。
+- 教材在基本事件一节用$\Phi$记空集与不可能事件，知识点统一写作$\varnothing$。
 
 ## 易错点
 
 - 互斥只要求$AB=\varnothing$，不要求$A\cup B=\Omega$；对立一定互斥，互斥未必对立。
 - “恰有一个发生”不等于“至少一个发生”，后者的并事件还包含同时发生的情形。
 - 掷两枚可区分的均匀骰子时，有序点数对等可能；点数和可以作为样本点，但不能视为等可能。
+- “$A,B,C$至少有两个发生”写成$AB\cup AC\cup BC$时三项两两不互斥，交集是$ABC$；要按互斥情形相加，应先拆成$AB\bar C\cup A\bar BC\cup\bar ABC\cup ABC$。
 
 ## 复习要点
 

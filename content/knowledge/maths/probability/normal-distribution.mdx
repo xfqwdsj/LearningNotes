@@ -20,7 +20,13 @@ $$
 
 ::section{#properties slot="knowledge.properties"}
 
-曲线关于$x=\mu$对称，并在$x=\mu$处达到最大值；数字特征为
+曲线关于$x=\mu$对称，并在$x=\mu$处达到最大值
+
+$$
+f(\mu)=\frac{1}{\sqrt{2\pi}\sigma}.
+$$
+
+$\mu$只决定曲线位置，$\sigma$决定形状：$\sigma$越小曲线越陡，$\sigma$越大曲线越平缓；$\mu$变化时形状不变、位置平移。数字特征为
 
 $$
 E(X)=\mu,\qquad D(X)=\sigma^2.
@@ -68,6 +74,25 @@ $$
 ### 独立正态变量的线性组合
 
 若$X_i\sim N(\mu_i,\sigma_i^2)$相互独立，则$\sum_i a_iX_i+b$的均值为$\sum_i a_i\mu_i+b$，方差为$\sum_i a_i^2\sigma_i^2$。方差大于零时，它服从以这两个量为参数的正态分布；方差为零时，它是常数。
+
+## 证明
+
+::section{#proof slot="knowledge.proof"}
+
+令$u=(x-\mu)/\sigma$，则
+
+$$
+\int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\,\mathrm dx
+=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}e^{-\frac{u^2}{2}}\,\mathrm du.
+$$
+
+记$I=\int_{-\infty}^{+\infty}e^{-u^2/2}\,\mathrm du$，则$I^2=\iint e^{-(u^2+v^2)/2}\,\mathrm du\,\mathrm dv$。用极坐标$u=r\cos\theta$、$v=r\sin\theta$化为
+
+$$
+I^2=\int_0^{2\pi}\int_0^{+\infty}re^{-r^2/2}\,\mathrm dr\,\mathrm d\theta=2\pi.
+$$
+
+由$I>0$得$I=\sqrt{2\pi}$，故原积分为$1$。
 
 ## 例子
 

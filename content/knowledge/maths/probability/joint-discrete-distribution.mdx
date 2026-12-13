@@ -25,6 +25,12 @@ $$
 
 例如求$P\{X<Y\}$，应选出所有满足$x_i<y_j$的单元格再相加，不能只比较行号与列号的大小：行、列的位置取决于取值的排列顺序，与取值大小无关。
 
+由联合分布律可得$(X,Y)$的分布函数
+
+$$
+F(x,y)=P\{X\le x,\;Y\le y\}=\sum_{x_i\le x}\sum_{y_j\le y}p_{ij}.
+$$
+
 ## 交互探索
 
 ::section{#exploration slot="knowledge.exploration"}

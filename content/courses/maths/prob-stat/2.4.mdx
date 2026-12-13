@@ -6,6 +6,12 @@ description: 按教材顺序整理求随机变量函数分布的方法选择、�
 
 - [随机变量函数的分布](/knowledge/maths/probability/functions-of-random-variables/)
 
+## 离散型随机变量函数的分布
+
+::include{src="/knowledge/maths/probability/functions-of-random-variables/" section="discrete-transform"}
+
+教材例2.4.1用$Z=(X-1)^2$演示合并：$X=0$与$X=2$都映到$1$，对应概率相加。
+
 ## 分布函数法
 
 ::knowledge{path="maths/probability/functions-of-random-variables" slot="properties"}
@@ -16,7 +22,7 @@ description: 按教材顺序整理求随机变量函数分布的方法选择、�
 
 ::include{src="/knowledge/maths/probability/functions-of-random-variables/" section="monotone-density"}
 
-线性变换是这一式的特例，$a<0$时绝对值的必要性在$Y=-X$上最明显。代公式前先确认$g$在$X$的取值区间上严格单调。
+线性变换是这一式的特例；教材练习用$Y=3-X$演示$a<0$：分布函数法给出$F_Y(y)=1-F_X(3-y)$，定理2.4.1给出$|h'(y)|=|-1|=1$，两者都说明绝对值不能省。代公式前先确认$g$在$X$的取值区间上严格单调。
 
 ## 非单调变换与分支求和
 
@@ -40,6 +46,7 @@ description: 按教材顺序整理求随机变量函数分布的方法选择、�
 - 本课程用$F_X$、$f_X$表示$X$的分布函数与密度，$Y=g(X)$的对应量记作$F_Y$、$f_Y$；求$Y$的分布就是求这两者之一。
 - 单调变换公式中的反函数统一写成$x=h(y)$，密度写作$f_X(h(y))|h'(y)|$，绝对值不换成$h'(y)$。
 - 线性变换$Y=aX+b$单独记住因子$\dfrac{1}{|a|}$；$a=0$时$Y$退化为常数，没有密度。
+- 教材定理2.4.1要求$g$在整条实轴上处处可导且恒有$g'(x)>0$（或恒有$g'(x)<0$），并用$\alpha=\min\bigl(g(-\infty),g(+\infty)\bigr)$、$\beta=\max\bigl(g(-\infty),g(+\infty)\bigr)$定出密度非零区间$\alpha<y<\beta$，区间外为$0$；知识点只在$X$的取值区间$I$上要求严格单调，两种条件给出的公式相同。
 
 ## 重点
 
@@ -47,6 +54,7 @@ description: 按教材顺序整理求随机变量函数分布的方法选择、�
 - 离散型一定要合并同一函数值对应的概率。
 - 连续型最后对$F_Y$求导得到$f_Y$，并补上分段条件。
 - 检查答案：密度非负、全域积分为$1$、取值范围与分段一致。
+- 把$\{g(X)\le y\}$解成等价的$X$不等式再算概率：$F_Y(y)=\displaystyle\int_{\{x\mid g(x)\le y\}}f_X(x)\,\mathrm dx$；$g$单调时再写成$F_X(h(y))$或$1-F_X(h(y))$。
 
 ## 易错点
 
@@ -55,6 +63,9 @@ description: 按教材顺序整理求随机变量函数分布的方法选择、�
 
 > [!CAUTION]
 > 求$f_Y$时忘记写“其他位置为$0$”是常见失分点。密度只在$Y$的取值范围内有非零表达式，这个范围要由$X$的范围和$g$一起确定。
+
+> [!CAUTION]
+> 教材例2.4.3取$X\sim U[0,2]$、$Y=4X^2$：$g$在实轴上不单调，不满足定理2.4.1，只能用分布函数法；又因$X$只取非负值，$F_Y(y)=F_X(\sqrt y/2)-F_X(0)$只对应一支，不能按“$y>0$两支相加”处理。
 
 ## 复习要点
 

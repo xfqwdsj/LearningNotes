@@ -1,0 +1,22 @@
+---
+title: 两点分布
+description: 用只取0和1的随机变量描述一次伯努利试验的结果。
+---
+
+## 定义
+
+::section{#definition slot="knowledge.definition"}
+
+若随机变量$X$只可能取到$0$和$1$两个值，且
+
+$$
+P\{X=k\}=p^k(1-p)^{1-k},\qquad k=0,1,\qquad 0<p<1,
+$$
+
+则称$X$服从参数为$p$的**两点分布**，也叫0-1分布，记作$X\sim B(1,p)$。记$q=1-p$时，分布律可以写成
+
+| $X$ | $0$ | $1$ |
+| :--- | :--- | :--- |
+| $p_k$ | $q$ | $p$ |
+
+两点分布是[二项分布](/knowledge/maths/probability/binomial-distribution/)在$n=1$时的特殊情形。样本空间只含两个结果$\Omega=\{\omega_1,\omega_2\}$时，令$X(\omega_1)=1$、$X(\omega_2)=0$，就得到一个两点分布；这种“事件是否发生”的编码见[指示变量](/knowledge/maths/probability/indicator-variable/)，重复试验的条件见[伯努利试验序列](/knowledge/maths/probability/bernoulli-trials/)。

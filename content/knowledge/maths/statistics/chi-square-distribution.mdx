@@ -31,6 +31,20 @@ $$
 
 卡方分布只在$[0,+\infty)$上取值，通常不对称，右尾较长。相互独立的卡方变量可以相加，**自由度也相加**：若$U_1\sim\chi^2(\nu_1)$与$U_2\sim\chi^2(\nu_2)$独立，则$U_1+U_2\sim\chi^2(\nu_1+\nu_2)$。这里独立性不能省。
 
+自由度为$\nu$的卡方分布的密度函数为
+
+$$
+f(x)=\frac{1}{2^{\nu/2}\Gamma(\nu/2)}x^{\nu/2-1}e^{-x/2},\qquad x\ge0,
+$$
+
+$x<0$时$f(x)=0$，其中$\Gamma$为[Γ函数](/knowledge/maths/integrals/gamma-function/)。
+
+自由度很大时可用中心极限定理作正态近似：
+
+$$
+\frac{U-\nu}{\sqrt{2\nu}}\approx N(0,1).
+$$
+
 ## 例子
 
 ::section{#examples slot="knowledge.examples"}

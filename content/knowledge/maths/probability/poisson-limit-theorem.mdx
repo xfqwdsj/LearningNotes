@@ -1,0 +1,38 @@
+---
+title: 泊松定理
+description: 说明二项分布在大次数、小概率下趋于泊松分布的条件与证明。
+---
+
+## 定理
+
+::section{#definition slot="knowledge.definition"}
+
+设$\lambda>0$是常数，$n$为正整数，$p_n=\dfrac{\lambda}{n}$，即$np_n=\lambda$。则对任意固定的非负整数$k$，
+
+$$
+\lim_{n\to\infty}C_n^kp_n^k(1-p_n)^{n-k}=\frac{\lambda^ke^{-\lambda}}{k!}.
+$$
+
+因此当$n$很大、$p$很小且$np=\lambda$时，[二项分布](/knowledge/maths/probability/binomial-distribution/)的点概率可用参数为$\lambda$的[泊松分布](/knowledge/maths/probability/poisson-distribution/)近似：
+
+$$
+C_n^kp^k(1-p)^{n-k}\approx\frac{\lambda^k}{k!}e^{-\lambda}\qquad(np=\lambda).
+$$
+
+## 证明
+
+::section{#proof slot="knowledge.proof"}
+
+由$np_n=\lambda$得$p_n=\dfrac{\lambda}{n}$，于是
+
+$$
+C_n^kp_n^k(1-p_n)^{n-k}
+=\frac{n(n-1)\cdots(n-k+1)}{k!}\left(\frac{\lambda}{n}\right)^k\left(1-\frac{\lambda}{n}\right)^{n-k}
+$$
+
+$$
+=\frac{\lambda^k}{k!}\left[1\cdot\left(1-\frac1n\right)\cdots\left(1-\frac{k-1}{n}\right)\right]
+\left(1-\frac{\lambda}{n}\right)^n\left(1-\frac{\lambda}{n}\right)^{-k}.
+$$
+
+对固定的$k$，当$n\to\infty$时方括号内的乘积趋于$1$，$\left(1-\frac{\lambda}{n}\right)^n\to e^{-\lambda}$，$\left(1-\frac{\lambda}{n}\right)^{-k}\to1$，故极限为$\dfrac{\lambda^ke^{-\lambda}}{k!}$。

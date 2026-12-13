@@ -11,6 +11,8 @@ import EventOperationsDemo from "@/demos/event-operations-demo";
 
 设随机试验的[样本空间](/knowledge/maths/probability/sample-space/)为$\Omega$。随机事件是样本空间的子集。设$A\subseteq\Omega$，若试验结果$\omega\in A$，就说事件$A$发生。$\Omega$本身称为**必然事件**，空集$\varnothing$称为**不可能事件**。
 
+由一个样本点组成的单点集称为**基本事件**，由多个样本点组成的点集称为**复合事件**。同一个试验的基本事件两两互斥。
+
 ## 性质
 
 ::section{#event-operations slot="knowledge.properties"}
@@ -36,6 +38,10 @@ import EventOperationsDemo from "@/demos/event-operations-demo";
 - 全部发生：$\bigcap_i A_i$；
 - 一个都不发生：$\bigcap_i\bar A_i=\overline{\bigcup_iA_i}$；
 - 恰有一个发生：$\bigcup_i\left(A_i\cap\bigcap_{j\ne i}\bar A_j\right)$。
+
+对三个事件$A,B,C$，“至少有两个发生”写作$AB\cup AC\cup BC$，这三项两两不互斥，交集为$ABC$；“恰好发生两个”写作$AB\bar C\cup A\bar BC\cup\bar ABC$；“不多于一个发生”写作$\bar A\bar B\bar C\cup A\bar B\bar C\cup\bar AB\bar C\cup\bar A\bar BC$。
+
+和事件可以分解为互斥事件的并：$A\cup B=A\cup\bar AB=A\bar B\cup B$。
 
 ### 运算律
 

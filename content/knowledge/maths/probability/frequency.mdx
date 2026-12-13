@@ -1,0 +1,40 @@
+---
+title: 频率与概率的统计定义
+description: 用重复试验中事件出现的频率说明概率的统计定义及其性质。
+---
+
+## 定义
+
+::section{#definition slot="knowledge.definition"}
+
+在相同条件下重复进行$n$次随机试验，事件$A$出现的次数记为$r_n(A)$，称
+
+$$
+f_n(A)=\frac{r_n(A)}{n}
+$$
+
+为事件$A$在$n$次试验中出现的**频率**。随着$n$增大，$f_n(A)$在某个常数$p$（$0\le p\le1$）附近摆动：单次试验的结果不能预先确定，但大量重复试验时频率呈现出稳定性。据此把$p$称为事件$A$的概率，这是概率的**统计定义**。
+
+统计定义只对可以大量重复的试验有意义，它给出了估计概率的方法；有些试验不能大量重复，而且无论做多少次试验都得不到那个确定的数值。
+
+## 性质
+
+::section{#properties slot="knowledge.properties"}
+
+频率满足：
+
+1. 非负性：$f_n(A)\ge0$；
+2. 规范性：$f_n(\Omega)=1$；
+3. 有限可加性：若$A_1,A_2,\ldots,A_n$两两互不相容，则$f_n\left(\bigcup_{i=1}^{n}A_i\right)=\sum_{i=1}^{n}f_n(A_i)$。
+
+频率的这些性质与[概率公理](/knowledge/maths/probability/probability-axioms/)的三条公理对应，公理化定义把它们抽象为概率的性质。
+
+## 例子
+
+::section{#examples slot="knowledge.examples"}
+
+:::example{title="抛硬币的频率"}
+
+重复抛一枚均匀硬币，记录正面出现的频率。随着试验次数增加，频率在$0.5$附近摆动；试验次数较少时，频率可能明显偏离$0.5$。
+
+:::

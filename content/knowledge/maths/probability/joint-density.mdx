@@ -52,6 +52,14 @@ $$
 > [!IMPORTANT]
 > 分布函数$F(x,y)=\int_{-\infty}^{x}\int_{-\infty}^{y}f(u,v)\,\mathrm dv\,\mathrm du$的积分同样受支持区域约束。当$(x,y)$落在支持区域内部时，真正的积分范围是$(-\infty,x]\times(-\infty,y]$与支持区域的交集，不能机械地按矩形积分到$x,y$。
 
+在$f(x,y)$连续的点$(x,y)$，
+
+$$
+\frac{\partial^2 F(x,y)}{\partial x\partial y}=f(x,y).
+$$
+
+因此已知分布函数时，先对$x$、再对$y$求混合偏导即可得到联合密度；反过来由联合密度积分得到分布函数。
+
 ## 例子
 
 ::section{#examples slot="knowledge.examples"}

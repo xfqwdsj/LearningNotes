@@ -1,0 +1,53 @@
+---
+title: 二维均匀分布
+description: 用区域面积描述二维均匀分布的联合密度与概率计算。
+---
+
+## 定义
+
+::section{#definition slot="knowledge.definition"}
+
+设$D$是平面上的一个有界区域，$S_D$是$D$的面积。若二维随机变量$(X,Y)$的联合密度为
+
+$$
+f(x,y)=\begin{cases}
+\dfrac{1}{S_D}, & (x,y)\in D,\\
+0, & (x,y)\notin D,
+\end{cases}
+$$
+
+则称$(X,Y)$在区域$D$上服从**均匀分布**。适用条件是$D$有界且$S_D>0$。
+
+## 性质
+
+::section{#properties slot="knowledge.properties"}
+
+对平面上任意区域$G$，
+
+$$
+P\{(X,Y)\in G\}=\frac{S_{G\cap D}}{S_D},
+$$
+
+即$(X,Y)$落在$G$上的概率等于$G\cap D$与$D$的面积之比。计算时先画出$D$与$G$，取交集后再按面积或二重积分求值。
+
+## 例子
+
+::section{#examples slot="knowledge.examples"}
+
+:::example{title="三角形区域上的均匀分布"}
+
+设$D=\{(x,y)\mid 0<x<1,\ x^2<y<x\}$，则
+
+$$
+S_D=\int_0^1\mathrm dx\int_{x^2}^{x}\mathrm dy=\frac16,
+$$
+
+所以联合密度在$D$上为$f(x,y)=6$，其余位置为$0$。
+
+:::
+
+:::example{title="矩形区域上的均匀分布"}
+
+设$D=\{(x,y)\mid a\le x\le b,\ c\le y\le d\}$，则$S_D=(b-a)(d-c)$，联合密度在$D$上为$\dfrac{1}{(b-a)(d-c)}$。此时$X\sim U[a,b]$、$Y\sim U[c,d]$且$X$与$Y$相互独立。
+
+:::

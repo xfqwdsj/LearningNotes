@@ -9,12 +9,15 @@ description: 记录本章对总体、样本与统计量的记号约定，以及�
 - [经验分布函数](/knowledge/maths/statistics/empirical-distribution/)
 - [次序统计量](/knowledge/maths/statistics/order-statistics/)
 - [抽样分布](/knowledge/maths/statistics/sampling-distributions/)
+- [中心极限定理](/knowledge/maths/probability/central-limit-theorem/)
 - [分布函数](/knowledge/maths/probability/distribution-function/)
 - [数学期望](/knowledge/maths/probability/expectation/)
 
 ## 总体与简单随机样本
 
 ::knowledge{path="maths/statistics/sample-statistic" slot="definition"}
+
+::knowledge{path="maths/statistics/sample-statistic" slot="properties"}
 
 总体的$\mu$与$\sigma^2$在这里定下记号，6.2的抽样分布与第7章的估计都沿用它们；样本一侧的量一律带下标或加横线。
 
@@ -26,6 +29,12 @@ description: 记录本章对总体、样本与统计量的记号约定，以及�
 
 这一段同时给出定义式与只用平方和的计算式，手算题用后者更快，也能少一次先求均值。
 
+## 样本均值的大样本近似
+
+::knowledge{path="maths/probability/central-limit-theorem" slot="properties"}
+
+课件在统计量之后立即用它推出$\bar X$的近似分布：$\sigma^2$已知时$\dfrac{\bar X-\mu}{\sigma/\sqrt n}$近似服从$N(0,1)$，即$\bar X$近似服从$N\left(\mu,\dfrac{\sigma^2}{n}\right)$。总体本身正态时这条结论对任意$n$精确成立；否则只是大样本近似，与6.2的精确结论不能混用。
+
 ## 无偏性
 
 参见上面的样本特征与期望。
@@ -36,15 +45,17 @@ description: 记录本章对总体、样本与统计量的记号约定，以及�
 
 ::knowledge{path="maths/statistics/empirical-distribution" slot="definition"}
 
+::knowledge{path="maths/statistics/empirical-distribution" slot="properties"}
+
 ::knowledge{path="maths/statistics/order-statistics" slot="definition"}
 
 ## 学习安排
 
-教材把总体、样本与统计量放在统计部分的开头，因为后面的参数估计与假设检验都以“样本是i.i.d. 的”为前提。本节内部的顺序是：先定义总体与简单随机样本，再把统计量与常用样本特征放在一起，最后补经验分布函数与次序统计量。
+教材把总体、样本与统计量放在统计部分的开头，因为后面的参数估计与假设检验都以“样本是i.i.d. 的”为前提。本节内部的顺序是：先定义总体与简单随机样本，再给经验分布函数，最后集中讲统计量、常用样本特征与次序统计量。
 
 这个顺序对应实际用法：估计量由样本特征构造，检验用的拒绝域由统计量的分布决定。复习时按“总体服从什么分布、样本满足哪两条、哪个量能只由样本算出来”这条线走，比按小节背公式更省时间。
 
-经验分布函数与次序统计量在考试中多为概念题，读懂定义和两条易错结论即可；样本均值与样本方差的分布要到[抽样分布](/knowledge/maths/statistics/sampling-distributions/)才真正展开，本节只要求会算、会判断是否无偏。
+经验分布函数与次序统计量在考试中多为概念题，读懂定义和两条易错结论即可；样本均值与样本方差的精确分布见[抽样分布](/knowledge/maths/statistics/sampling-distributions/)；本节先会用中心极限定理给出$\bar X$的大样本近似，并会算、会判断是否无偏。
 
 ## 课程约定
 
@@ -53,6 +64,11 @@ description: 记录本章对总体、样本与统计量的记号约定，以及�
 - 统计量定义为不含未知参数的样本函数；枢轴量允许含未知参数，要求它的分布不含这些参数。
 - 抽样前后用两套记号：抽样前写$X_i,\bar X,S^2$，抽样后写$x_i,\bar x,s^2$。抄题和写答案时保持这一区分，不要中途换记号。
 - 题目没有特别声明时，按简单随机样本处理。
+- 教材把样本$k$阶中心矩记作$M_k$，本页与知识点统一记作$B_k$；样本$k$阶原点矩两边都记作$A_k$。
+- 教材称“顺序统计量”，知识点称“次序统计量”，指同一个概念；排序后的观测值记$x_{(1)}\le\cdots\le x_{(n)}$，对应的随机变量记$X_{(1)},\ldots,X_{(n)}$。
+- 极差记作$R=X_{(n)}-X_{(1)}$，样本中位数记作$\widetilde X$。
+- 教材把总体的分布与分布函数称为理论分布与理论分布函数，经验分布函数也称样本分布函数；两者分别记作$F$与$F_n$。
+- 教材把能获得简单随机样本的抽样称为简单随机抽样，并约定未特别说明时“抽样”与“样本”都指简单随机抽样与简单随机样本。
 
 ## 重点
 
@@ -74,6 +90,7 @@ description: 记录本章对总体、样本与统计量的记号约定，以及�
 - 用不放回抽样的数据直接套独立样本的方差公式。
 - 认为经验分布函数连续：它在每个观测值处跳跃，跳跃高度为该值出现次数除以$n$。
 - 只记住$X_{(1)}$是最小值、$X_{(n)}$是最大值，却不知道第$k$个次序统计量的密度长什么样；密度公式的结构是“一个落在区间内、$k-1$个在左、$n-k$个在右”。
+- 课件在顺序统计量一节把最大顺序统计量也写成了$\min$；按定义应是$X_{(n)}=\max\{X_1,\ldots,X_n\}$，抄题时按定义写。
 
 ## 复习要点
 
@@ -81,4 +98,4 @@ description: 记录本章对总体、样本与统计量的记号约定，以及�
 
 曾经把$S^2$无偏当成$S$也无偏，在估计标准差的题目里直接写$E(S)=\sigma$。现在改成先写出$E(S^2)$，再判断题目问的是平方还是标准差。
 
-判断“是不是统计量”时先划掉含$\mu$、$\sigma$的项，剩下的再逐个确认是否只用到样本。
+判断“是不是统计量”时先划掉含**未知**参数的项，已知参数不影响判断：课件例题里$\mu$已知时$X_1+\mu$与$\frac12\sum_{i=1}^n(X_i-\mu)$都是统计量，只有含未知$\sigma^2$的式子不是。

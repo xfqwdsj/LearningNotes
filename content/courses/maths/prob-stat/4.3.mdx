@@ -8,6 +8,7 @@ description: 记录协方差与相关系数在数字特征一章中的位置、�
 - [方差](/knowledge/maths/probability/variance/)
 - [数学期望](/knowledge/maths/probability/expectation/)
 - [随机变量的独立性](/knowledge/maths/probability/random-variable-independence/)
+- [多元正态分布](/knowledge/maths/probability/multivariate-normal/)
 
 ## 协方差的定义
 
@@ -39,6 +40,9 @@ description: 记录协方差与相关系数在数字特征一章中的位置、�
 - “不相关”定义为$\operatorname{Cov}(X,Y)=0$；只有在$D(X)>0$、$D(Y)>0$时才进一步等价于$\rho_{XY}=0$。
 - 讨论相关系数前先确认两个方差都为正；方差为零时相关系数没有定义，不能写成$0$。
 - 由不相关推出独立时，必须写明联合正态这一额外条件；只已知两个边缘为正态不够。
+- 课件在4.3把协方差写作$\operatorname{cov}(X,Y)$，在4.4又写作$\operatorname{Cov}(X,Y)$；本课程统一记$\operatorname{Cov}(X,Y)$。
+- 课件把线性关系写成$Y=a+bX$，常数项在前、斜率是$b$；本课程与知识点统一写$Y=aX+b$，判断$\rho$的符号时看斜率$a$。
+- 课件另列“不相关的充要条件”：$X,Y$不相关等价于$\rho_{XY}=0$，等价于$\operatorname{Cov}(X,Y)=0$，也等价于$E(XY)=E(X)E(Y)$。
 
 ## 重点
 

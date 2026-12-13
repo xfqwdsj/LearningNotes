@@ -17,6 +17,18 @@ $$
 
 每一项是交事件$AB_i$的概率；这些交事件互斥且合起来是$A$，因此可以相加。公式从不同来源的比例和各来源内的发生率求总概率。若某个来源概率为零，其交事件概率也为零，可以去掉该项；不能在分母为零时直接使用条件概率。
 
+## 证明
+
+::section{#proof slot="knowledge.proof"}
+
+由$A=A\cap\Omega$与完备事件组的并为$\Omega$，
+
+$$
+P(A)=P\left(A\cap\bigcup_{i=1}^{n}B_i\right)=\sum_{i=1}^{n}P(AB_i)=\sum_{i=1}^{n}P(B_i)P(A\mid B_i).
+$$
+
+第二步用到交事件$AB_i$两两互斥，第三步对每一项用乘法公式。
+
 ## 例子
 
 ::section{#examples slot="knowledge.examples"}
